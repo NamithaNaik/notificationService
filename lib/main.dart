@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:trident_tracker/trident_tracker.dart';
 import 'package:latlong2/latlong.dart';
+import 'package:notification_service/notification_flutter_service.dart';
+import 'package:trident_tracker/trident_tracker.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await NotificationService.initialize(provider: NotificationProvider.firebase);
   runApp(MyApp());
 }
 

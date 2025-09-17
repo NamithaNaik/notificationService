@@ -1,0 +1,20 @@
+name: notification_service
+description: A unified notification service for Flutter applications.
+version: 1.0.0
+publish_to: 'none'
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  onesignal_flutter: ^5.2.0
+  firebase_core: ^3.1.1
+  firebase_messaging: ^15.0.1
+  http: ^1.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
