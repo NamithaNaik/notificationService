@@ -130,6 +130,77 @@ class OneSignalService {
       debugPrint("Error sending notification: $e");
     }
   }
+
+  static Future<void> sendEmail({
+    required String appId,
+    required String restApiKey,
+    required String email,
+    required String subject,
+    required String body,
+    String fromName = "Trident Tech Labs",
+    String? fromAddress,
+    String? replyTo,
+  }) async {
+    final url = Uri.parse("https://api.onesignal.com/notifications?c=email");
+
+    final headers = {
+      "Authorization": restApiKey,
+      "Content-Type": "application/json",
+    };
+
+    final payload = {
+      "app_id": appId,
+      "target_channel": "email",
+      "email_to": [email],
+      "email_subject": subject,
+      "email_body": body,
+      "email_from_name": fromName,
+      if (fromAddress != null) "email_from_address": fromAddress,
+      if (replyTo != null) "email_reply_to_address": replyTo,
+    };
+
+    final response =
+        await http.post(url, headers: headers, body: jsonEncode(payload));
+
+    if (response.statusCode == 200) {
+      debugPrint("✅ Email sent successfully: ${response.body}");
+    } else {
+      debugPrint("❌ Failed to send email: ${response.statusCode}");
+      debugPrint("Response: ${response.body}");
+    }
+  }
+
+  /// SMS notification (dummy — replace with real provider if not OneSignal)
+  static Future<void> sendSms({
+    required String appId,
+    required String restApiKey,
+    required String phoneNumber,
+    required String message,
+  }) async {
+    final url = Uri.parse("https://api.onesignal.com/notifications?c=sms");
+
+    final headers = {
+      "Authorization": restApiKey,
+      "Content-Type": "application/json",
+    };
+
+    final payload = {
+      "app_id": appId,
+      "target_channel": "sms",
+      "include_phone_numbers": [phoneNumber],
+      "contents": {"en": message},
+    };
+
+    final response =
+        await http.post(url, headers: headers, body: jsonEncode(payload));
+
+    if (response.statusCode == 200) {
+      debugPrint("✅ SMS sent successfully: ${response.body}");
+    } else {
+      debugPrint("❌ Failed to send SMS: ${response.statusCode}");
+      debugPrint("Response: ${response.body}");
+    }
+  }
 }
 
 class FirebaseService {
